@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kho Tài Nguyên Roblox Studio</title>
+    <style>
+        :root {
+            --bg-color: #191b1d;
+            --card-bg: #232527;
+            --text-main: #ffffff;
+            --text-sub: #adb5bd;
+            --accent: #00b06f; /* Màu xanh đặc trưng của Roblox */
+            --accent-hover: #00915b;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #111214;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #393b3d;
+        }
+        header h1 { margin: 0; font-size: 24px; }
+        header p { color: var(--text-sub); margin: 5px 0 0; }
+        
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        .search-box {
+            width: 100%;
+            padding: 12px 15px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: 1px solid #393b3d;
+            background-color: var(--card-bg);
+            color: white;
+            margin-bottom: 25px;
+            box-sizing: border-box;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 20px;
+            border: 1px solid #393b3d;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s;
+        }
+        .card:hover { transform: translateY(-5px); }
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            width: fit-content;
+        }
+        .rbxm { background-color: #0074e4; color: white; }
+        .rbxl { background-color: #e47a00; color: white; }
+        .card h3 { margin: 0 0 10px; font-size: 18px; }
+        .card p { color: var(--text-sub); font-size: 14px; margin: 0 0 20px; line-height: 1.4; }
+        .btn-download {
+            display: block;
+            text-align: center;
+            background-color: var(--accent);
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+        .btn-download:hover { background-color: var(--accent-hover); }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🛠️ Roblox Studio Asset Library</h1>
+    <p>Chia sẻ miễn phí Models (.rbxm) và Maps (.rbxl) chất lượng cao</p>
+</header>
+
+<div class="container">
+    <input type="text" id="searchInput" class="search-box" placeholder="🔍 Tìm kiếm model, map, script..." onkeyup="filterAssets()">
+    
+    <div class="grid" id="assetGrid">
+        <!-- Dữ liệu sẽ được tự động tải vào đây từ danh sách bên dưới -->
+    </div>
+</div>
+
+<script>
+    // DANH SÁCH FILE CỦA BẠN (Chỉ cần thêm/sửa ở đây mỗi khi up file mới)
+    const assets = [
+        {
+            name: "Hệ thống Vũ khí FPS Cơ bản",
+            type: "rbxm",
+            desc: "Model súng có sẵn animation, âm thanh và script gây sát thương.",
+            fileUrl: "files/he-thong-vu-khi.rbxm" // Đường dẫn tới file trong thư mục files
+        },
+        {
+            name: "Map Obby 50 Cấp Độ",
+            type: "rbxl",
+            desc: "Bản đồ vượt chướng ngại vật hoàn chỉnh, có sẵn hệ thống Checkpoint.",
+            fileUrl: "files/map-obby-50.rbxl"
+        },
+        {
+            name: "Gói Cây Cối Low-Poly",
+            type: "rbxm",
+            desc: "Hơn 20 mẫu cây cối và đá phong cách Low-Poly nhẹ máy.",
+            fileUrl: "files/cay-coi-lowpoly.rbxm"
+        }
+    ];
+
+    const grid = document.getElementById('assetGrid');
+
+    function renderAssets(list) {
+        grid.innerHTML = '';
+        list.forEach(item => {
+            const badgeClass = item.type === 'rbxm' ? 'rbxm' : 'rbxl';
+            const typeText = item.type === 'rbxm' ? 'MODEL (.RBXM)' : 'PLACE (.RBXL)';
+            
+            grid.innerHTML += `
+                <div class="card">
+                    <div>
+                        <span class="badge ${badgeClass}">${typeText}</span>
+                        <h3>${item.name}</h3>
+                        <p>${item.desc}</p>
+                    </div>
+                    <a href="${item.fileUrl}" download class="btn-download">⬇️ Tải Xuống (${item.type})</a>
+                </div>
+            `;
+        });
+    }
+
+    function filterAssets() {
+        const keyword = document.getElementById('searchInput').value.toLowerCase();
+        const filtered = assets.filter(item => 
+            item.name.toLowerCase().includes(keyword) || 
+            item.desc.toLowerCase().includes(keyword)
+        );
+        renderAssets(filtered);
+    }
+
+    // Hiển thị danh sách khi mở trang
+    renderAssets(assets);
+</script>
+
+</body>
+</html>
